@@ -16,7 +16,15 @@
 &lt;/ul&gt;
 </description>
 <generator>quarto-1.9.38</generator>
-<lastBuildDate>Mon, 19 Oct 2026 07:00:00 GMT</lastBuildDate>
+<lastBuildDate>Mon, 16 Nov 2026 05:00:00 GMT</lastBuildDate>
+<item>
+  <title>NYC MeetUps</title>
+  <link>https://reliable-ai.review/</link>
+  <description>We plan to host a series of NYC based meetups on topics related to AI reliability. We just hosted the first one one November 16th on synthetic data. The next one will be on Agent Harnessing. Follow us on [Luma](https://luma.com/reliable-ai.review) to not miss the next one in January (precise date TBD).</description>
+  <category>events</category>
+  <guid>https://reliable-ai.review/</guid>
+  <pubDate>Mon, 16 Nov 2026 05:00:00 GMT</pubDate>
+</item>
 <item>
   <title>Small-Scale Experiments: Are We There Yet?</title>
   <dc:creator>Nicholas Lourie, Kyunghyun Cho, Karen Ullrich\*, [Sanae Lotfi\*](https://sanaelotfi.github.io/)&lt;br&gt;&lt;span class=&quot;small fw-normal&quot;&gt;\* Equal last authorship&lt;/span&gt;</dc:creator>
@@ -314,7 +322,7 @@ font-style: inherit;">year</span>={2026}</span>
  ]]></description>
   <category>Paper Digest</category>
   <guid>https://reliable-ai.review/posts/2026-10-small-scale_experiments/</guid>
-  <pubDate>Mon, 19 Oct 2026 07:00:00 GMT</pubDate>
+  <pubDate>Mon, 19 Oct 2026 04:00:00 GMT</pubDate>
   <media:content url="https://reliable-ai.review/posts/2026-10-small-scale_experiments/figures/fig1_overview.png" medium="image" type="image/png" height="49" width="144"/>
 </item>
 <item>
@@ -455,7 +463,7 @@ font-style: inherit;">year</span>={2026}</span>
  ]]></description>
   <category>position</category>
   <guid>https://reliable-ai.review/posts/2026-05-priviledge_erosion/</guid>
-  <pubDate>Sun, 28 Jun 2026 07:00:00 GMT</pubDate>
+  <pubDate>Sun, 28 Jun 2026 04:00:00 GMT</pubDate>
 </item>
 </channel>
 </rss>
