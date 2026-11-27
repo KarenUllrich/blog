@@ -428,10 +428,13 @@ window.Quarto = {
                || document.body;
 
     // Footnote bodies: the element each in-text footnote marker points at.
+    // Use the anchor's .hash (always "#fnN") rather than parsing the href string:
+    // quarto.js rewrites footnote hrefs to absolute URLs at runtime (e.g.
+    // "http://site/post/#fn1"), so a leading-"#" assumption silently finds nothing.
     function footnoteTargets() {
       var out = [];
       document.querySelectorAll('a.footnote-ref').forEach(function (ref) {
-        var id = (ref.getAttribute('href') || '').replace(/^#/, '');
+        var id = (ref.hash || ref.getAttribute('href') || '').split('#').pop();
         var t = id && document.getElementById(id);
         if (t && out.indexOf(t) === -1) out.push(t);
       });
