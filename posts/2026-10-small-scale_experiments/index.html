@@ -99,7 +99,7 @@ div.csl-indent {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-d48f5b93fb68419af10a4287dfcb63f2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-9ff55fc4079715e4329f9322b6d29898.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -161,9 +161,7 @@ window.Quarto = {
 };
 </script>
 
-<link rel="stylesheet" href="../../styles/styles.css">
 <link rel="stylesheet" href="../../styles/fonts.css">
-<link rel="stylesheet" href="post.css">
 </head>
 
 <body class="floating nav-fixed slimcontent quarto-light">
@@ -602,6 +600,104 @@ window.Quarto = {
       pair.margin.addEventListener('mouseleave', reset);
     });
 
+  });
+})();
+</script>
+<!-- Small-screen footnote & citation handling.
+     On wide screens, footnotes and citation entries render in the margin next to
+     the paragraph that references them (reference-location / citation-location:
+     margin). Below the margin breakpoint Quarto collapses the margin inline, which
+     scatters notes and references through the body text.
+
+     This script instead gathers them into dedicated sections at the very end of the
+     post on small screens ("Notes" for footnotes, "References" for citations), and
+     moves them back to the margin above the breakpoint. Items are *moved* (not
+     cloned) so their ids stay unique and the in-text markers keep resolving to the
+     right note/entry in both layouts. Genuine margin figures and text asides are
+     left untouched — only numbered footnotes and bibliography entries move. -->
+<script>
+(function () {
+  'use strict';
+
+  window.addEventListener('load', function () {
+    var article = document.querySelector('main#quarto-document-content')
+               || document.querySelector('main')
+               || document.body;
+
+    // Footnote bodies: the element each in-text footnote marker points at.
+    function footnoteTargets() {
+      var out = [];
+      document.querySelectorAll('a.footnote-ref').forEach(function (ref) {
+        var id = (ref.getAttribute('href') || '').replace(/^#/, '');
+        var t = id && document.getElementById(id);
+        if (t && out.indexOf(t) === -1) out.push(t);
+      });
+      return out;
+    }
+
+    // The two kinds of margin material we relocate; everything else stays put.
+    var groups = [
+      { id: 'mobile-footnotes',  heading: 'Notes',      items: footnoteTargets() },
+      { id: 'mobile-references', heading: 'References',  items: Array.from(document.querySelectorAll('.csl-entry')) }
+    ].filter(function (g) { return g.items.length; });
+    if (!groups.length) return;
+
+    groups.forEach(function (g) {
+      // Remember each item's original margin home so we can restore it exactly.
+      g.homes = g.items.map(function (el) {
+        return { el: el, parent: el.parentNode, next: el.nextSibling, box: el.closest('.column-margin') };
+      });
+      // Unique margin boxes the items came from (one box may hold several items).
+      g.boxes = g.homes.map(function (h) { return h.box; })
+                       .filter(function (b, i, a) { return b && a.indexOf(b) === i; });
+      // End-of-post section, built once, attached only on mobile.
+      var section = document.createElement('section');
+      section.id = g.id;
+      section.className = 'mobile-endnotes';
+      section.innerHTML = '<h2>' + g.heading + '</h2>';
+      g.list = document.createElement('div');
+      g.list.className = 'mobile-endnotes-body';
+      section.appendChild(g.list);
+      g.section = section;
+    });
+
+    function toEnd() {
+      groups.forEach(function (g) {
+        if (!g.section.isConnected) article.appendChild(g.section);
+        g.items.forEach(function (el) { g.list.appendChild(el); });
+        g.boxes.forEach(function (b) { b.style.display = 'none'; }); // hide emptied margin boxes
+      });
+    }
+
+    function toMargins() {
+      groups.forEach(function (g) {
+        g.boxes.forEach(function (b) { b.style.display = ''; });
+        // Restore in reverse so each item's original next sibling is back first.
+        for (var i = g.homes.length - 1; i >= 0; i--) {
+          var h = g.homes[i];
+          if (h.next && h.next.parentNode === h.parent) h.parent.insertBefore(h.el, h.next);
+          else h.parent.appendChild(h.el);
+        }
+        if (g.section.isConnected) g.section.remove();
+      });
+    }
+
+    var mq = window.matchMedia('(max-width: 991.98px)'); // matches Quarto's margin-collapse breakpoint
+    var narrow = null;
+    function apply() {
+      if (mq.matches === narrow) return; // only act when we actually cross the breakpoint
+      narrow = mq.matches;
+      (narrow ? toEnd : toMargins)();
+    }
+    apply();
+
+    // Trigger on both the media-query change AND a debounced resize. Dragging a
+    // desktop window does not always emit a matchMedia 'change' (engines coalesce
+    // it), so the resize listener is the reliable path; apply() is idempotent.
+    if (mq.addEventListener) mq.addEventListener('change', apply);
+    else if (mq.addListener) mq.addListener(apply); // older Safari
+    var t;
+    window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(apply, 100); });
   });
 })();
 </script>

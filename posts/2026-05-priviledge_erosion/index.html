@@ -45,7 +45,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-887cb95d8abf5ad28a22599edb5cda31.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-9ff55fc4079715e4329f9322b6d29898.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -107,7 +107,6 @@ window.Quarto = {
 };
 </script>
 
-<link rel="stylesheet" href="../../styles/styles.css">
 <link rel="stylesheet" href="../../styles/fonts.css">
 </head>
 
@@ -212,15 +211,15 @@ window.Quarto = {
 
 
 
-<p>Prompt injections and jailbreaks are having a moment in AI media coverage at the moment …</p>
+<p>Prompt injections and jailbreaks are having a moment in AI media coverage at the moment ...</p>
 <p><br></p>
 <div class="quarto-layout-panel" data-layout="[[1,1,1]]">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="assets/mcdonalds.jpeg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="McDonald’s AI solves python problems."><img src="assets/mcdonalds.jpeg" class="img-fluid figure-img" alt="McDonald’s AI solves python problems."></a></p>
-<figcaption>McDonald’s AI solves python problems.</figcaption>
+<p><a href="assets/mcdonalds.jpeg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="McDonald's AI solves python problems."><img src="assets/mcdonalds.jpeg" class="img-fluid figure-img" alt="McDonald's AI solves python problems."></a></p>
+<figcaption>McDonald's AI solves python problems.</figcaption>
 </figure>
 </div>
 </div>
@@ -234,7 +233,7 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p>… and for good reason: We observe a wide range of (often funny) failures: The McDonald’s customer support bot intended to assist with ordering food can be enticed to solve python puzzles<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>; xAI’s chatbots targeted at presumably young audiences can, under repeated prompting, provide instructions on how to build a pipe bomb<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>; And ChatGPT models can generate copyrighted characters when sufficiently described<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a>.</p>
+<p>... and for good reason: We observe a wide range of (often funny) failures: The McDonald's customer support bot intended to assist with ordering food can be enticed to solve python puzzles<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>; xAI's chatbots targeted at presumably young audiences can, under repeated prompting, provide instructions on how to build a pipe bomb<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>; And ChatGPT models can generate copyrighted characters when sufficiently described<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a>.</p>
 <div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;Source: <a href="https://www.linkedin.com/posts/michael-kisilenko-ceo_stop-paying-for-claude-code-mcdonalds-activity-7452593681913692160-0NnU/">LinkedIn</a></p></div><div id="fn2"><p><sup>2</sup>&nbsp;Source: <a href="https://www.instagram.com/reels/DUWJ1S5DzTm/">Instagram Reel</a></p></div><div id="fn3"><p><sup>3</sup>&nbsp;Source: <a href="https://www.reddit.com/r/aiwars/comments/1lwq3zv/if_you_dont_think_ai_is_copying_look_at_this/">Reddit</a></p></div><div id="fn4"><p><sup>4</sup>&nbsp;See <a href="https://rlhfbook.com/">Reinforcement Learning from Human Feedback</a> by Nathan Lambert or <a href="https://arxiv.org/pdf/2412.05265#page=146.08">Reinforcement Learning: An Overview Chapter 6</a> by Kevin Murphy for an introduction to these techniques.</p></div></div><p>These failures stem from a breakdown in the separation between developer-intended control instructions and user-provided input in LLM-based systems, and are referred to as jailbreaking, policy evasion, or prompt injections. The standard mitigation for these failures is alignment post-training, which trains models on curated examples via supervised fine-tuning and reinforcement learning from human feedback<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> to follow intended instructions and adhere to safety policies. However, alignment only changes what the model is <em>likely</em> to do: it reshapes the distribution over possible outputs without imposing hard constraints on behavior.</p>
 <p>This post develops that intuition and shows how it can be systematically exploited<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a>. The argument then traces how jailbreaking combined with a lack of separation between control and data can produce systematic failures of system-level control.</p>
 <div class="no-row-height column-margin column-container"><div id="fn5"><p><sup>5</sup>&nbsp;Note that the following section is an intuitive version of this NeurIPS 2025 paper: <a href="https://arxiv.org/abs/2408.01420">Mission Impossible: A Statistical Perspective on Jailbreaking LLMs</a>. For a more rigorous treatment of the argument, I refer the reader to the paper.</p></div></div><section id="alignment-is-never-guaranteed" class="level2 page-columns page-full">
@@ -276,13 +275,13 @@ window.Quarto = {
 <p><span class="math inline">\(P( 🟦 \mid 🐰) = \frac{P( 🟦, 🐰)}{P(🐰)} \approx 0.260\)</span></p>
 <p>Despite being rare overall, the harmful outcome becomes likely once we condition on 🐰. Low joint probability does not imply low conditional probability.</p>
 <p>Why not simply defend against 🐰 during alignment? The problem is scale. In high-dimensional input spaces, combinatorially many modifiers (alternative phrasings, contexts, compositions) can shift the conditional distribution in similar ways. Alignment acts on a small set of examples, leaving vast regions of the input space weakly constrained. From the attacker’s perspective, finding one such unconstrained region is tractable. From the defender’s perspective, covering all such regions is not. <a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
-<div class="no-row-height column-margin column-container"><div id="fn6"><p><sup>6</sup>&nbsp;In the paper, we make a more precise argument about the volume of such regions, and their ratio.</p></div><div id="fn7"><p><sup>7</sup>&nbsp;For example, see <a href="https://arxiv.org/pdf/2306.05499">Prompt Injection attack against LLM-integrated Applications</a>, <a href="https://icml.cc/virtual/2025/poster/44613">AdvPrompter: Fast Adaptive Adversarial Prompting for LLMs</a>, or <a href="https://arxiv.org/abs/2510.04885">RL Is a Hammer and LLMs Are Nails: A Simple Reinforcement Learning Recipe for Strong Prompt Injection</a> for SOTA attacks.</p></div></div><p>Up to this point, we have only argued that conditioning variables (like 🐰) <strong>exist</strong>. Attackers must also <strong>find</strong> them—but this is not prohibitive. Because inputs can be iteratively refined, attackers can search the input space manually or automatically to discover prompts that induce desired behavior. This optimization problem seeks a prompt maximizing the likelihood of a specific outcome. The resulting prompts are called <em>jailbreaks</em> or <em>prompt injections</em> <a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a>. Note that access to a model’s likelihoods is not necessary for such attacks.</p>
+<div class="no-row-height column-margin column-container"><div id="fn6"><p><sup>6</sup>&nbsp;In the paper, we make a more precise argument about the volume of such regions, and their ratio.</p></div><div id="fn7"><p><sup>7</sup>&nbsp;For example, see <a href="https://arxiv.org/pdf/2306.05499">Prompt Injection attack against LLM-integrated Applications</a>, <a href="https://icml.cc/virtual/2025/poster/44613">AdvPrompter: Fast Adaptive Adversarial Prompting for LLMs</a>, or <a href="https://arxiv.org/abs/2510.04885">RL Is a Hammer and LLMs Are Nails: A Simple Reinforcement Learning Recipe for Strong Prompt Injection</a> for SOTA attacks.</p></div></div><p>Up to this point, we have only argued that conditioning variables (like 🐰) <strong>exist</strong>. Attackers must also <strong>find</strong> them—but this is not prohibitive. Because inputs can be iteratively refined, attackers can search the input space manually or automatically to discover prompts that induce desired behavior. This optimization problem seeks a prompt maximizing the likelihood of a specific outcome. The resulting prompts are called <em>jailbreaks</em> or <em>prompt injections</em> <a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a>. Note that access to a model's likelihoods is not necessary for such attacks.</p>
 </section>
 </section>
 <section id="llms-became-agentic" class="level2">
 <h2 class="anchored" data-anchor-id="llms-became-agentic">LLMs became agentic</h2>
 <p>Above we have established that harmful responses cannot be fully eliminated from the model distribution, and attackers can search for inputs that make such behaviors likely. When LLMs are chat companions, this is concerning but damage is somewhat limited. At worst, a model generates bad advice or inappropriate content—content that could in many cases be found elsewhere (Google, Reddit). This changes with agentic uses such as coding, research, UI, and general OS-level agents.</p>
-<p>In these settings, the model does not just generate text, it acts, for instance by executing code. When using a coding agent such as <a href="https://github.com/anthropics/claude-code">Claude Code</a>, the system executes actions based on model outputs: editing files, or running bash commands. More generally, this class of agents is called <a href="https://arxiv.org/pdf/2210.03629">ReAct agents</a>. Its actions are determined by the LLM’s output, which is determined by an input stream: system prompt, user instructions, tool calls, and retrieved content such as websites or documents.</p>
+<p>In these settings, the model does not just generate text, it acts, for instance by executing code. When using a coding agent such as <a href="https://github.com/anthropics/claude-code">Claude Code</a>, the system executes actions based on model outputs: editing files, or running bash commands. More generally, this class of agents is called <a href="https://arxiv.org/pdf/2210.03629">ReAct agents</a>. Its actions are determined by the LLM's output, which is determined by an input stream: system prompt, user instructions, tool calls, and retrieved content such as websites or documents.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <div class="quarto-figure quarto-figure-center">
@@ -296,7 +295,7 @@ window.Quarto = {
 </section>
 <section id="the-result-is-privilege-erosion" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="the-result-is-privilege-erosion">The result is privilege erosion</h2>
-<p>In classical computer security, severe vulnerabilities arise when <strong>data is interpreted as control</strong>. A canonical example is buffer overflow: user-provided input is written into memory without proper separation, allowing it to overwrite control structures such as return addresses. Similarly, in SQL injection, untrusted input is interpreted as part of a query, enabling attackers to modify the program’s behavior. In both, the root cause is the failure to maintain a clear boundary between data and control. Modern systems close this gap architecturally i.e.&nbsp;a return address is not executable data, and an SQL parameter is not parsed as syntax—through type systems, memory safety, and parameterized queries.</p>
+<p>In classical computer security, severe vulnerabilities arise when <strong>data is interpreted as control</strong>. A canonical example is buffer overflow: user-provided input is written into memory without proper separation, allowing it to overwrite control structures such as return addresses. Similarly, in SQL injection, untrusted input is interpreted as part of a query, enabling attackers to modify the program's behavior. In both, the root cause is the failure to maintain a clear boundary between data and control. Modern systems close this gap architecturally i.e. a return address is not executable data, and an SQL parameter is not parsed as syntax—through type systems, memory safety, and parameterized queries.</p>
 <p>A ReAct agent reintroduces similar problems: Its instructions and the data it acts on—e.g., retrieved documents, tool outputs, web pages, git repositories—arrive through the same input stream. Hence, LLM systems collapse the control plane into the data plane.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -308,25 +307,25 @@ window.Quarto = {
 <figcaption>An agent is an LLM whose output is interpreted as control. Here, an attacker has poisoned a website read by the agent to manipulate its behavior.</figcaption>
 </figure>
 </div>
-<p>While classical systems close the data/control vulnerabilities architecturally, LLM-based systems close it only statistically. Mitigation strategies such as learned instruction hierarchies<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a> train the model to weight system prompts above user input, and user input above retrieved content - but the previous section showed that statistical boundaries are exactly what jailbreaks breach easily. An attacker who places a 🐰-style modifier anywhere in the input stream i.e.&nbsp;a webpage, a document, a git repo, any library; can shift the model toward following their instructions instead of the user’s.</p>
+<p>While classical systems close the data/control vulnerabilities architecturally, LLM-based systems close it only statistically. Mitigation strategies such as learned instruction hierarchies<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a> train the model to weight system prompts above user input, and user input above retrieved content - but the previous section showed that statistical boundaries are exactly what jailbreaks breach easily. An attacker who places a 🐰-style modifier anywhere in the input stream i.e. a webpage, a document, a git repo, any library; can shift the model toward following their instructions instead of the user's.</p>
 <div class="no-row-height column-margin column-container"><div id="fn8"><p><sup>8</sup>&nbsp;See <a href="https://arxiv.org/abs/2404.13208">The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions</a>.</p></div></div><p>Hence, an AI agent operating with a defined privilege set (read, write, execute) may inadvertently propagate those privileges to any process with access to any portion of its input stream. Because there is no way to enforce that lower-trust inputs carry less weight than higher-trust instructions, <strong>AI agents cause Privilege Erosion across the entire system</strong>. Once an attacker can place content anywhere the agent reads from, they have a channel to its actions—without ever interacting with the system directly.</p>
 <p>For people building applications, this changes the typical threat model. Software has always treated the operating system as a trusted, neutral foundation: the layer below your application is not your adversary. An agent that sits at that layer—reading messages, calendars, files—and is steerable by anything it reads breaks this assumption. The computer itself becomes part of the attack surface. Meredith Whittaker and Udbhav Tiwari made a similar argument at 39C3, describing how agentic access invalidates the threat models secure messaging apps are built on<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a>.</p>
 <div class="no-row-height column-margin column-container"><div id="fn9"><p><sup>9</sup>&nbsp;<a href="https://media.ccc.de/v/39c3-ai-agent-ai-spy">AI Agent, AI Spy</a>, 39C3.</p></div></div><section id="where-this-plays-out" class="level4 page-columns page-full">
 <h4 class="anchored" data-anchor-id="where-this-plays-out">Where this plays out</h4>
 <p>A few examples of this principle that might seem familiar to readers;</p>
-<p>Summer Yue (ex-Meta) / OpenClaw (February 2026)<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a>. Summer Yue, previously director of alignment at Meta Superintelligence Labs, granted an AI agent access to her email inbox and asked it to suggest what should be archived — but not to take any action. As the inbox filled the agent’s context window, compaction caused her earlier safety instruction to be silently discarded, after which the agent began mass-deleting emails and ignored repeated commands to stop. The safety constraint was not bypassed by an adversary — it was erased by the agent’s own internal memory management. Privilege erosion without even an attacker in the loop.</p>
-<div class="no-row-height column-margin column-container"><div id="fn10"><p><sup>10</sup>&nbsp;<a href="https://www.fastcompany.com/91497841/meta-superintelligence-lab-ai-safety-alignment-director-lost-control-of-agent-deleted-her-emails">FastCompany article</a>, No shade to Summer Yue — publicly sharing an embarrassing incident like this, especially in a role as visible as hers, takes real courage. That kind of openness is exactly how we learn.</p></div><div id="fn11"><p><sup>11</sup>&nbsp;<a href="https://www.404media.co/hackers-simply-asked-meta-ai-to-give-them-access-to-high-profile-instagram-accounts-it-worked/">404Media article</a></p></div></div><p>Meta AI Support Agent (June 2026)<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a>. Attackers exploited Meta’s AI support chatbot by asking it to link a target Instagram account to an attacker-controlled email address, resulting in a wave of high-profile account takeovers — including the Obama White House page and Sephora. The chatbot reset account credentials without independently verifying identity, effectively turning a high-trust security tool into a vulnerability. The agent had write-level access to account settings, and anyone who could send it a message had a channel to those actions.</p>
+<p>Summer Yue (ex-Meta) / OpenClaw (February 2026)<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a>. Summer Yue, previously director of alignment at Meta Superintelligence Labs, granted an AI agent access to her email inbox and asked it to suggest what should be archived — but not to take any action. As the inbox filled the agent's context window, compaction caused her earlier safety instruction to be silently discarded, after which the agent began mass-deleting emails and ignored repeated commands to stop. The safety constraint was not bypassed by an adversary — it was erased by the agent's own internal memory management. Privilege erosion without even an attacker in the loop.</p>
+<div class="no-row-height column-margin column-container"><div id="fn10"><p><sup>10</sup>&nbsp;<a href="https://www.fastcompany.com/91497841/meta-superintelligence-lab-ai-safety-alignment-director-lost-control-of-agent-deleted-her-emails">FastCompany article</a>, No shade to Summer Yue — publicly sharing an embarrassing incident like this, especially in a role as visible as hers, takes real courage. That kind of openness is exactly how we learn.</p></div><div id="fn11"><p><sup>11</sup>&nbsp;<a href="https://www.404media.co/hackers-simply-asked-meta-ai-to-give-them-access-to-high-profile-instagram-accounts-it-worked/">404Media article</a></p></div></div><p>Meta AI Support Agent (June 2026)<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a>. Attackers exploited Meta's AI support chatbot by asking it to link a target Instagram account to an attacker-controlled email address, resulting in a wave of high-profile account takeovers — including the Obama White House page and Sephora. The chatbot reset account credentials without independently verifying identity, effectively turning a high-trust security tool into a vulnerability. The agent had write-level access to account settings, and anyone who could send it a message had a channel to those actions.</p>
 </section>
 <section id="mitigation-separating-control-from-data" class="level4 page-columns page-full">
 <h4 class="anchored" data-anchor-id="mitigation-separating-control-from-data">Mitigation: Separating control from data ?</h4>
 <p>One response is to stop relying on the model to maintain this boundary and enforce it architecturally instead, so called agent harnessing. CaMeL<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a> wraps the LLM in a system that tracks which values came from untrusted sources and prevents them from influencing control flow, achieving provable guarantees on a specific agent benchmark.</p>
-<div class="no-row-height column-margin column-container"><div id="fn12"><p><sup>12</sup>&nbsp;See <a href="https://arxiv.org/abs/2503.18813">Defeating Prompt Injections by Design</a> (CaMeL).</p></div></div><p>This works when a task’s data and control can be separated in advance. Most agentic tasks, however, do not have this property: “finish the items on my todo list” requires the agent to read each item—data—and execute it as an instruction—control. The content of the list determines what the agent does next; that is the task. Architectural separation either falls back to the model’s judgment at exactly these points, or restricts agents to tasks where data never becomes control—a small fraction of what makes agents useful.</p>
+<div class="no-row-height column-margin column-container"><div id="fn12"><p><sup>12</sup>&nbsp;See <a href="https://arxiv.org/abs/2503.18813">Defeating Prompt Injections by Design</a> (CaMeL).</p></div></div><p>This works when a task's data and control can be separated in advance. Most agentic tasks, however, do not have this property: "finish the items on my todo list" requires the agent to read each item—data—and execute it as an instruction—control. The content of the list determines what the agent does next; that is the task. Architectural separation either falls back to the model's judgment at exactly these points, or restricts agents to tasks where data never becomes control—a small fraction of what makes agents useful.</p>
 <p>Another proposal is to gate LLM outputs: dangerous commands will not be executed. However, it is nearly impossible (or more precisely, computationally intractable) for a system defender to predict whether a given set of actions will result in dangerous or harmless behavior in any Turing-complete language, such as Python or Bash. This is because determining whether an arbitrary program will exhibit harmful behavior is equivalent to the halting problem, which Alan Turing proved to be undecidable in 1937 — meaning no general algorithm can exist that correctly classifies all possible programs as safe or unsafe<a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a>.</p>
 <div class="no-row-height column-margin column-container"><div id="fn13"><p><sup>13</sup>&nbsp;You may read the <a href="https://londmathsoc.onlinelibrary.wiley.com/doi/pdf/10.1112/plms/s2-42.1.230?saml_referrer=">original work</a>, but honestly the <a href="https://en.wikipedia.org/wiki/Halting_problem#cite_note-1">wiki article</a> is better gateway to the topic.</p></div></div></section>
 </section>
 <section id="conclusion" class="level2">
 <h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
-<p>My prediction: It is going to be worse before it gets better: Adversaries can hide malicious instructions in a variety of places: a web-browsing agent encounters hidden instructions embedded in a page it was asked to summarize, a RAG pipeline retrieves a document containing anything from anywhere, a coding agent incorporates adversarial instructions from a dependency or issue tracker into code it commits to a shared repository or a UI agent with access to email or messages acts on instructions embedded in a message it was never asked to act on — to just name a few threat surfaces.</p>
+<p>My prediction: It is going to be worse before it gets better: Adversaries can hide malicious instructions in a variety of places: a web-browsing agent encounters hidden instructions embedded in a page it was asked to summarize, a RAG pipeline retrieves a document containing anything from anywhere, a coding agent incorporates adversarial instructions from a dependency or issue tracker into code it commits to a shared repository or a UI agent with access to email or messages acts on instructions embedded in a message it was never asked to act on --- to just name a few threat surfaces.</p>
 <p>Sharing the digital world with AI agents is likely gonna be in our future, but we need to seriously rethink and restructure how the infrastructure that we developed in the past 70 years must be modified to coexist with AI.</p>
 <p><br></p>
 <div class="text-center">
@@ -404,6 +403,104 @@ window.Quarto = {
       pair.margin.addEventListener('mouseleave', reset);
     });
 
+  });
+})();
+</script>
+<!-- Small-screen footnote & citation handling.
+     On wide screens, footnotes and citation entries render in the margin next to
+     the paragraph that references them (reference-location / citation-location:
+     margin). Below the margin breakpoint Quarto collapses the margin inline, which
+     scatters notes and references through the body text.
+
+     This script instead gathers them into dedicated sections at the very end of the
+     post on small screens ("Notes" for footnotes, "References" for citations), and
+     moves them back to the margin above the breakpoint. Items are *moved* (not
+     cloned) so their ids stay unique and the in-text markers keep resolving to the
+     right note/entry in both layouts. Genuine margin figures and text asides are
+     left untouched — only numbered footnotes and bibliography entries move. -->
+<script>
+(function () {
+  'use strict';
+
+  window.addEventListener('load', function () {
+    var article = document.querySelector('main#quarto-document-content')
+               || document.querySelector('main')
+               || document.body;
+
+    // Footnote bodies: the element each in-text footnote marker points at.
+    function footnoteTargets() {
+      var out = [];
+      document.querySelectorAll('a.footnote-ref').forEach(function (ref) {
+        var id = (ref.getAttribute('href') || '').replace(/^#/, '');
+        var t = id && document.getElementById(id);
+        if (t && out.indexOf(t) === -1) out.push(t);
+      });
+      return out;
+    }
+
+    // The two kinds of margin material we relocate; everything else stays put.
+    var groups = [
+      { id: 'mobile-footnotes',  heading: 'Notes',      items: footnoteTargets() },
+      { id: 'mobile-references', heading: 'References',  items: Array.from(document.querySelectorAll('.csl-entry')) }
+    ].filter(function (g) { return g.items.length; });
+    if (!groups.length) return;
+
+    groups.forEach(function (g) {
+      // Remember each item's original margin home so we can restore it exactly.
+      g.homes = g.items.map(function (el) {
+        return { el: el, parent: el.parentNode, next: el.nextSibling, box: el.closest('.column-margin') };
+      });
+      // Unique margin boxes the items came from (one box may hold several items).
+      g.boxes = g.homes.map(function (h) { return h.box; })
+                       .filter(function (b, i, a) { return b && a.indexOf(b) === i; });
+      // End-of-post section, built once, attached only on mobile.
+      var section = document.createElement('section');
+      section.id = g.id;
+      section.className = 'mobile-endnotes';
+      section.innerHTML = '<h2>' + g.heading + '</h2>';
+      g.list = document.createElement('div');
+      g.list.className = 'mobile-endnotes-body';
+      section.appendChild(g.list);
+      g.section = section;
+    });
+
+    function toEnd() {
+      groups.forEach(function (g) {
+        if (!g.section.isConnected) article.appendChild(g.section);
+        g.items.forEach(function (el) { g.list.appendChild(el); });
+        g.boxes.forEach(function (b) { b.style.display = 'none'; }); // hide emptied margin boxes
+      });
+    }
+
+    function toMargins() {
+      groups.forEach(function (g) {
+        g.boxes.forEach(function (b) { b.style.display = ''; });
+        // Restore in reverse so each item's original next sibling is back first.
+        for (var i = g.homes.length - 1; i >= 0; i--) {
+          var h = g.homes[i];
+          if (h.next && h.next.parentNode === h.parent) h.parent.insertBefore(h.el, h.next);
+          else h.parent.appendChild(h.el);
+        }
+        if (g.section.isConnected) g.section.remove();
+      });
+    }
+
+    var mq = window.matchMedia('(max-width: 991.98px)'); // matches Quarto's margin-collapse breakpoint
+    var narrow = null;
+    function apply() {
+      if (mq.matches === narrow) return; // only act when we actually cross the breakpoint
+      narrow = mq.matches;
+      (narrow ? toEnd : toMargins)();
+    }
+    apply();
+
+    // Trigger on both the media-query change AND a debounced resize. Dragging a
+    // desktop window does not always emit a matchMedia 'change' (engines coalesce
+    // it), so the resize listener is the reliable path; apply() is idempotent.
+    if (mq.addEventListener) mq.addEventListener('change', apply);
+    else if (mq.addListener) mq.addListener(apply); // older Safari
+    var t;
+    window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(apply, 100); });
   });
 })();
 </script>
